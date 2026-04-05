@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --brand-primary: #28a2f5;
+    --brand-secondary: #10b981;
+    --brand-accent: #f43f5e;
+    --brand-purple: #8b5cf6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    @apply bg-surface-light text-gray-800 dark:bg-surface-dark dark:text-gray-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-brand-300 dark:bg-brand-700 rounded-full; }
+}
+
+@layer components {
+
+  /* ── Base card ── */
+  .card {
+    @apply bg-white dark:bg-surface-dark-card rounded-3xl border border-gray-100 dark:border-surface-dark-border;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+                box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+  }
+  .dark .card:hover {
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  }
+
+  /* ── Insight cards with border-sweep animation on hover ── */
+  .insight-card {
+    @apply bg-white dark:bg-surface-dark-card rounded-3xl border border-gray-100 dark:border-surface-dark-border relative overflow-hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+                box-shadow 0.3s ease;
+  }
+  .insight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  }
+  .dark .insight-card:hover {
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  }
+
+  /* border sweep line effect */
+  .insight-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sweep-color, #28a2f5), transparent);
+    transition: left 0s;
+    opacity: 0;
+  }
+  .insight-card:hover::before {
+    left: 100%;
+    opacity: 1;
+    transition: left 0.6s ease, opacity 0.1s ease;
+  }
+
+  /* ── Summary glow cards ── */
+  .summary-card {
+    border-radius: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+                box-shadow 0.3s ease;
+  }
+  .summary-card:hover {
+    transform: translateY(-6px);
+  }
+
+  /* Individual glow colors */
+  .glow-blue {
+    box-shadow: 0 4px 20px rgba(40,162,245,0.3);
+    animation: glowPulseBlue 3s ease-in-out infinite;
+  }
+  .glow-blue:hover {
+    box-shadow: 0 8px 40px rgba(40,162,245,0.65);
+    animation: none;
+  }
+
+  .glow-green {
+    box-shadow: 0 4px 20px rgba(16,185,129,0.3);
+    animation: glowPulseGreen 3s ease-in-out infinite;
+  }
+  .glow-green:hover {
+    box-shadow: 0 8px 40px rgba(16,185,129,0.65);
+    animation: none;
+  }
+
+  .glow-rose {
+    box-shadow: 0 4px 20px rgba(244,63,94,0.3);
+    animation: glowPulseRose 3s ease-in-out infinite;
+  }
+  .glow-rose:hover {
+    box-shadow: 0 8px 40px rgba(244,63,94,0.65);
+    animation: none;
+  }
+
+  .glow-purple {
+    box-shadow: 0 4px 20px rgba(139,92,246,0.3);
+    animation: glowPulsePurple 3s ease-in-out infinite;
+  }
+  .glow-purple:hover {
+    box-shadow: 0 8px 40px rgba(139,92,246,0.65);
+    animation: none;
+  }
+
+  /* Light mode — subtle glow */
+  .light-glow-blue   { box-shadow: 0 4px 16px rgba(40,162,245,0.18); }
+  .light-glow-green  { box-shadow: 0 4px 16px rgba(16,185,129,0.18); }
+  .light-glow-rose   { box-shadow: 0 4px 16px rgba(244,63,94,0.18);  }
+  .light-glow-purple { box-shadow: 0 4px 16px rgba(139,92,246,0.18); }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-medium px-4 py-2 rounded-xl transition-all duration-200 active:scale-95;
+  }
+  .btn-ghost {
+    @apply hover:bg-gray-100 dark:hover:bg-white/5 rounded-xl px-3 py-2 transition-all duration-200;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+  .badge-income  { @apply bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400; }
+  .badge-expense { @apply bg-rose-50    dark:bg-rose-500/10    text-rose-500    dark:text-rose-400;    }
+
+  /* ── Input ── */
+  .input-field {
+    @apply bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-400 dark:focus:ring-brand-500 transition-all w-full dark:text-white placeholder-gray-400 dark:placeholder-gray-500;
+  }
+
+  /* ── Nav links ── */
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200;
+  }
+  .nav-link-active {
+    @apply bg-brand-500/10 dark:bg-brand-400/10 text-brand-600 dark:text-brand-400;
+  }
+  .nav-link-inactive {
+    @apply text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white;
+  }
+
+  /* ── Transaction row hover — dark mode readable ── */
+  .txn-row {
+    @apply border-b border-gray-50 dark:border-white/3 transition-all duration-200 cursor-default;
+  }
+  .txn-row:hover {
+    @apply bg-brand-50/60 dark:bg-brand-500/10;
+  }
+
+  /* ── Recent transaction item hover ── */
+  .recent-txn-item {
+    @apply flex items-center gap-3 p-3 rounded-2xl transition-all duration-200 cursor-default;
+  }
+  .recent-txn-item:hover {
+    @apply bg-brand-50 dark:bg-brand-500/10;
+  }
+}
+
+/* ── Keyframes ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0);      }
+}
+
+/* Per-color glow pulses */
+@keyframes glowPulseBlue {
+  0%,100% { box-shadow: 0 4px 20px rgba(40,162,245,0.25); }
+  50%      { box-shadow: 0 4px 35px rgba(40,162,245,0.55); }
+}
+@keyframes glowPulseGreen {
+  0%,100% { box-shadow: 0 4px 20px rgba(16,185,129,0.25); }
+  50%      { box-shadow: 0 4px 35px rgba(16,185,129,0.55); }
+}
+@keyframes glowPulseRose {
+  0%,100% { box-shadow: 0 4px 20px rgba(244,63,94,0.25); }
+  50%      { box-shadow: 0 4px 35px rgba(244,63,94,0.55); }
+}
+@keyframes glowPulsePurple {
+  0%,100% { box-shadow: 0 4px 20px rgba(139,92,246,0.25); }
+  50%      { box-shadow: 0 4px 35px rgba(139,92,246,0.55); }
+}

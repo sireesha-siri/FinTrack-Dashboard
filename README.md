@@ -401,5 +401,4 @@ MIT — free to use, modify, and distribute.
 
 Built as a **Frontend Developer Intern** assignment submission.
 
-> FinTrack demonstrates proficiency in React 19 component architecture, Redux Toolkit 2 state management, data visualisation with Recharts 3, physics-based animation with Framer Motion 12, responsive design with Tailwind CSS 3, role-based UI patterns, and production-ready project structure.#   F i n T r a c k - D a s h b o a r d  
- 
+> FinTrack demonstrates proficiency in React 19 component architecture, Redux Toolkit 2 state management, data visualisation with Recharts 3, physics-based animation with Framer Motion 12, responsive design with Tailwind CSS 3, role-based UI patterns, and production-ready project structure.
